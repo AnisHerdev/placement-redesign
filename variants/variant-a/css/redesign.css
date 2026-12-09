@@ -2406,6 +2406,47 @@ body,
   border-radius: var(--rvu-radius-md);
   box-shadow: 0 22px 44px rgba(5, 10, 14, 0.48);
   min-inline-size: 0;
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+#overview .rvu-hero-dock ::selection {
+  background: rgba(211, 169, 87, 0.34);
+  color: var(--rvu-white);
+}
+
+#overview .rvu-hero-dock.is-dock-entering {
+  animation: rvuDockShellIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rvuDockShellIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rvuDockRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rvuDockFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 #overview .rvu-dock-header {
@@ -2430,6 +2471,7 @@ body,
 }
 
 #overview .rvu-dock-tablist {
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: 4px;
@@ -2454,6 +2496,31 @@ body,
 
 #overview .rvu-dock-tablist::-webkit-scrollbar {
   display: none;
+}
+
+#overview .rvu-dock-tab-indicator {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 3px;
+  background: var(--rvu-gold);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+}
+
+#overview .rvu-dock-tablist.has-tab-indicator .rvu-dock-tab-indicator {
+  opacity: 1;
+}
+
+#overview .rvu-dock-tablist.has-tab-indicator.is-indicator-instant .rvu-dock-tab-indicator {
+  transition: none;
+}
+
+#overview .rvu-dock-tablist.has-tab-indicator .rvu-dock-tab[aria-selected="true"]::after {
+  opacity: 0;
 }
 
 @keyframes rvu-reveal-fade-start {
@@ -2503,7 +2570,7 @@ body,
   cursor: pointer;
   white-space: nowrap;
   border-radius: 6px 6px 0 0;
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition: color 180ms ease, background-color 180ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #overview .rvu-dock-tab:hover {
@@ -2511,7 +2578,15 @@ body,
   background-color: rgba(255, 255, 255, 0.06);
 }
 
-#overview .rvu-dock-tab:focus-visible,
+#overview .rvu-dock-tab:active {
+  transform: scale(0.97);
+}
+
+#overview .rvu-dock-tab:focus-visible {
+  outline: 2px solid var(--rvu-gold);
+  outline-offset: -3px;
+}
+
 #overview .rvu-jump-chip:focus-visible {
   outline: 2px solid var(--rvu-gold);
   outline-offset: 2px;
@@ -2527,11 +2602,18 @@ body,
   position: absolute;
   inset: auto 0 0;
   border-block-end: 3px solid var(--rvu-gold);
+  transition: opacity 150ms ease;
 }
 
 /* Panel Stack: no padding/border/margin on [role="tabpanel"] for hidden="until-found" compatibility */
 #overview .rvu-dock-panels {
   display: grid;
+}
+
+#overview .rvu-dock-panels.is-animating-height {
+  overflow: hidden;
+  transition: height 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: height;
 }
 
 #overview .rvu-dock-panel {
@@ -2542,6 +2624,24 @@ body,
 #overview .rvu-dock-panel-inner {
   padding-block: clamp(16px, 2.2vw, 20px) 2px;
   padding-inline: 0;
+}
+
+#overview .rvu-dock-panel.is-entering .rvu-dock-panel-head {
+  animation: rvuDockRiseIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#overview .rvu-dock-panel.is-entering .rvu-dock-kpi {
+  animation: rvuDockRiseIn 340ms cubic-bezier(0.16, 1, 0.3, 1) calc(min(var(--dock-stagger, 0), 6) * 45ms) both;
+}
+
+#overview .rvu-dock-panel.is-entering .rvu-dock-jump-section,
+#overview .rvu-dock-panel.is-entering .rvu-recruiters-heading {
+  animation: rvuDockRiseIn 280ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+#overview .rvu-dock-panel.is-entering .rvu-jump-chip,
+#overview .rvu-dock-panel.is-entering .rvu-recruiter-pills li {
+  animation: rvuDockRiseIn 260ms cubic-bezier(0.16, 1, 0.3, 1) calc(90ms + min(var(--dock-stagger, 0), 8) * 20ms) both;
 }
 
 #overview .rvu-dock-panel-head {
@@ -2583,6 +2683,7 @@ body,
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--rvu-radius-sm);
   padding: 14px 16px;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 
 #overview .rvu-dock-kpi.primary-kpi {
@@ -2598,6 +2699,15 @@ body,
   line-height: 1.15;
   color: var(--rvu-gold);
   margin-block-end: 4px;
+}
+
+#overview .rvu-kpi-num-visual {
+  display: inline;
+}
+
+#overview .rvu-dock-kpi-value .sr-only {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 #overview .rvu-dock-kpi-value.compact-val {
@@ -2652,18 +2762,24 @@ body,
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #overview .rvu-jump-chip:hover {
   background: rgba(211, 169, 87, 0.18);
   border-color: var(--rvu-gold);
+  box-shadow: 0 4px 12px rgba(5, 10, 14, 0.28);
+}
+
+#overview .rvu-jump-chip:active {
+  transform: scale(0.98);
 }
 
 #overview .rvu-jump-chip span.chip-stat {
   color: var(--rvu-gold);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Unified Split Panel for School Stats + Prominent 2026 Recruiters */
@@ -2722,6 +2838,29 @@ body,
   border-radius: 6px;
   padding: 5px 10px;
   line-height: 1.35;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #overview .rvu-dock-kpi:hover {
+    transform: translateY(-2px);
+    border-color: rgba(211, 169, 87, 0.48);
+    background: rgba(42, 57, 68, 0.84);
+    box-shadow: 0 10px 22px rgba(5, 10, 14, 0.32);
+  }
+  #overview .rvu-dock-kpi.primary-kpi:hover {
+    border-color: rgba(211, 169, 87, 0.78);
+    background: rgba(211, 169, 87, 0.18);
+  }
+  #overview .rvu-jump-chip:hover span.chip-stat {
+    transform: translateX(2px);
+  }
+  #overview .rvu-recruiter-pills li:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(211, 169, 87, 0.45);
+    color: var(--rvu-white);
+    transform: translateY(-1px);
+  }
 }
 
 @media (max-width: 640px) {
@@ -2741,8 +2880,33 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #overview .rvu-dock-tab,
-  #overview .rvu-jump-chip {
+  #overview .rvu-hero-dock.is-dock-entering {
+    animation: rvuDockFadeOnly 150ms ease both;
+  }
+  #overview .rvu-dock-panel.is-entering .rvu-dock-panel-head,
+  #overview .rvu-dock-panel.is-entering .rvu-dock-kpi,
+  #overview .rvu-dock-panel.is-entering .rvu-dock-jump-section,
+  #overview .rvu-dock-panel.is-entering .rvu-recruiters-heading,
+  #overview .rvu-dock-panel.is-entering .rvu-jump-chip,
+  #overview .rvu-dock-panel.is-entering .rvu-recruiter-pills li {
+    animation: rvuDockFadeOnly 130ms ease both;
+    animation-delay: 0ms;
+  }
+  #overview .rvu-dock-tab-indicator,
+  #overview .rvu-dock-panels.is-animating-height {
     transition: none;
+  }
+  #overview .rvu-dock-tab,
+  #overview .rvu-dock-kpi,
+  #overview .rvu-jump-chip,
+  #overview .rvu-recruiter-pills li {
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+  }
+  #overview .rvu-dock-tab:active,
+  #overview .rvu-jump-chip:active,
+  #overview .rvu-dock-kpi:hover,
+  #overview .rvu-jump-chip:hover span.chip-stat,
+  #overview .rvu-recruiter-pills li:hover {
+    transform: none;
   }
 }
