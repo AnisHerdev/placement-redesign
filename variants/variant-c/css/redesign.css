@@ -2802,12 +2802,16 @@ body,
 
 #overview .rvu-dock-kpi-value {
   font-family: var(--rvu-font-display);
-  font-size: clamp(1.35rem, 2.2cqi, 1.85rem);
+  font-size: clamp(1.5rem, 4.4cqi, 2.05rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
   color: var(--rvu-gold);
   margin-block-end: 4px;
+}
+
+#overview .rvu-dock-kpi-row.four-cols .rvu-dock-kpi-value {
+  font-size: clamp(1.4rem, 3.6cqi, 1.8rem);
 }
 
 #overview .rvu-kpi-num-visual {
