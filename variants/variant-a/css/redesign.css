@@ -2342,7 +2342,30 @@ body,
 }
 
 #overview.rvu-hero {
+  background: var(--rvu-primary-dark);
   padding-block: clamp(38px, 4.5vw, 58px) clamp(36px, 4vw, 52px);
+}
+
+#overview.rvu-hero::before {
+  z-index: 1;
+}
+
+#overview.rvu-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: max(1040px, 100vh);
+  background:
+    linear-gradient(180deg, rgba(21, 30, 36, 0) 72%, var(--rvu-primary-dark) 100%),
+    linear-gradient(135deg, rgba(21, 30, 36, 0.94) 0%, rgba(35, 48, 57, 0.88) 100%),
+    url('https://d2b6aloc836m7p.cloudfront.net/wp-content/uploads/2026/08/Webbanner-1920-x-850_1920-x-850-scaled.jpg') center top / cover no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#overview.rvu-hero > .rvu-container {
+  position: relative;
+  z-index: 2;
 }
 
 #overview .rvu-hero-content {
