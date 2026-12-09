@@ -69,16 +69,18 @@ All interactions auto-initialize on `DOMContentLoaded` — see [`js/redesign.js`
 
 ```text
 placement-redesign/
-├── index.html          # Main page
-├── raw_original.html   # Original snapshot (reference only)
-├── PRODUCT.md          # Scope and brand notes
+├── index.html              # Active working copy (synced from deployed_baseline.html)
+├── deployed_baseline.html  # Snapshot of live rvu.edu.in/placements/ (reference only)
+├── raw_original.html       # Original pre-redesign snapshot (reference only)
+├── PRODUCT.md              # Scope and brand notes
 ├── css/
-│   └── redesign.css    # All redesign styles
+│   └── redesign.css        # Base redesign styles (mirrored via CloudFront in live HTML)
 └── js/
-    └── redesign.js     # Counters, tabs, accordions, modal, filters
+    └── redesign.js         # Base UI interactions (mirrored via CloudFront in live HTML)
 ```
 
-- `index.html` – main page to run
-- `css/redesign.css` – styles and brand tokens
-- `js/redesign.js` – UI interactions
-- `raw_original.html` – TODO: confirm if reference-only or removable before commit
+- `index.html` – active page to edit and run locally
+- `deployed_baseline.html` – immutable snapshot of the currently deployed page
+- `css/redesign.css` – base styles and brand tokens
+- `js/redesign.js` – base UI interactions
+- `raw_original.html` – original pre-redesign snapshot (reference only)
