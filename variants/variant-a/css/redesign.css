@@ -2702,6 +2702,8 @@ body,
 }
 
 #overview .rvu-dock-kpi {
+  container-type: inline-size;
+  min-width: 0;
   background: rgba(35, 48, 57, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--rvu-radius-sm);
@@ -2716,7 +2718,8 @@ body,
 
 #overview .rvu-dock-kpi-value {
   font-family: var(--rvu-font-display);
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.85rem);
+  font-size: clamp(1.2rem, 19cqi, 2rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
