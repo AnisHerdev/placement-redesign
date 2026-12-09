@@ -350,7 +350,8 @@ function initHeroPlacementDock() {
       tablist.classList.remove('is-indicator-instant');
     }
 
-    tabIndicator.style.transform = `translate3d(${left}px, 0, 0) scaleX(${width})`;
+    tabIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
+    tabIndicator.style.inlineSize = `${width}px`;
 
     if (instant) {
       void tabIndicator.offsetWidth;
